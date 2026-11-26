@@ -193,6 +193,7 @@ def main():
     ap.add_argument("--size", help="override canvas size: A0-A4 + L|P (A3L) or WxH px (1920x1080)")
     ap.add_argument("--theme", choices=["light", "dark", "both"], default="light")
     ap.add_argument("--scale", type=float, default=1.0, help="device scale for PNG (1 = CSS px; 2 = retina)")
+    ap.add_argument("--wire", action="store_true", help="grayscale wireframe view (step 4): category colours and accent become ink; files get a -wire suffix")
     ap.add_argument("--pdf", action="store_true", help="also print a vector PDF at the CSS @page size")
     ap.add_argument("--no-png", action="store_true")
     ap.add_argument("--no-lint", action="store_true")
@@ -222,10 +223,10 @@ def main():
         sid = cdp.call("Target.attachToTarget", {"targetId": tid, "flatten": True})["sessionId"]
         cdp.call("Page.enable", sid=sid)
         for theme in themes:
-            tag = f"{src.stem}-{theme}"
+            tag = f"{src.stem}-{theme}" + ("-wire" if a.wire else "")
             cdp.call("Emulation.setEmulatedMedia", {"features": [{"name": "prefers-color-scheme", "value": theme}]}, sid)
             cdp.call("Emulation.setDeviceMetricsOverride", {"width": 1600, "height": 1200, "deviceScaleFactor": 1, "mobile": False}, sid)
-            cdp.call("Page.navigate", {"url": page.as_uri() + f"?theme={theme}"}, sid)
+            cdp.call("Page.navigate", {"url": page.as_uri() + f"?theme={theme}" + ("&wire=1" if a.wire else "")}, sid)
             cdp.wait("Page.loadEventFired", sid)
             cdp.eval(sid, lint_src, await_promise=False)
             cdp.eval(sid, f"document.fonts.ready.then(()=>new Promise(r=>setTimeout(r,{int(a.wait * 1000)})))")

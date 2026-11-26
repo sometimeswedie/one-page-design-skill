@@ -174,6 +174,7 @@
         const sr = it.el.ownerSVGElement.getBoundingClientRect();
         if (it.rect.left < sr.left - 1 || it.rect.top < sr.top - 1 || it.rect.right > sr.right + 1 || it.rect.bottom > sr.bottom + 1) err('svg-clipped', `"${short(it.text)}" lies outside its SVG viewport and is clipped (move it inside the viewBox)`, it.rect);
       }
+      if (/\[[^\]]*[A-Za-z]{3,} [^\]]*\]/.test(it.text)) warn('placeholder-text', `"${short(it.text, 50)}" still holds a template placeholder in [brackets]; replace it or delete it`, it.rect);
       const nw = it.text.split(' ').length;
       if (nw > (opts.maxProseWords || 28)) warn('prose-block', `${nw}-word text block "${short(it.text, 40)}"; turn prose into labels, numbers, annotations`, it.rect);
       // contrast
