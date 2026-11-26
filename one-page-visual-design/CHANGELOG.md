@@ -2,6 +2,14 @@
 
 The talk's principles with timestamps are condensed in `references/one-page-principles.md`.
 
+## 2.1.1 - 2026-11-26
+Three fixes found by a real user of v2.1 (five option pages for a decision model).
+
+### Fixed
+- `new_page.py --version 0.1` now writes `v0.1`, so the lint's meta-version check passes without a manual prefix.
+- `opd_draw` `path()` / `link()` on a purely vertical route put the label on the line; it now sits beside the longest vertical segment (`label_dx`, negative for the left side).
+- `opd_draw` `legend()` has a `use` kind for symbols the page defines, such as R8's `#mk-full`, `#mk-part` and `#mk-none`, so matrix legends no longer need hand-written markup.
+
 ## 2.1.0 - 2026-11-26
 Routing, a stronger visual system and a small asset library. Found by a workflow review and by building two new pages end to end with only the skill.
 

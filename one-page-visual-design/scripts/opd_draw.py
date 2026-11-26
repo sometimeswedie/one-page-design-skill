@@ -103,13 +103,20 @@ class Page:
             pts = [p0, (m, p0[1]), (m, p3[1]), p3]
         return self.path(pts, cls, label, label_dy)
 
-    def path(self, pts, cls="", label="", label_dy=-1.6, free=False):
-        """Connector through explicit corner points (use when link() cannot find a clear gutter)."""
+    def path(self, pts, cls="", label="", label_dy=-1.6, free=False, label_dx=1.8):
+        """Connector through explicit corner points (use when link() cannot find a clear gutter).
+        The label goes above the longest horizontal segment; on a purely vertical route it goes beside the
+        longest vertical segment, label_dx mm to the right (negative: to the left, right-aligned)."""
         self.add(f'<path class="edge{" " + cls if cls else ""}" data-edge{"-free" if free else ""} d="{ortho(pts)}"/>')
-        if label:   # on the longest horizontal segment, above the line, with a halo
-            segs = [(abs(q[0] - p[0]), p, q) for p, q in zip(pts, pts[1:]) if abs(p[1] - q[1]) < 0.01] or [(0, pts[0], pts[1])]
-            _, p, q = max(segs, key=lambda s: s[0])
-            self.add(f'<text class="t3 halo" data-edge-label x="{(p[0] + q[0]) / 2:g}" y="{p[1] + label_dy:g}" text-anchor="middle">{esc(label)}</text>')
+        if label:
+            segs = [(abs(q[0] - p[0]), p, q) for p, q in zip(pts, pts[1:]) if abs(p[1] - q[1]) < 0.01]
+            if segs:
+                _, p, q = max(segs, key=lambda s: s[0])
+                self.add(f'<text class="t3 halo" data-edge-label x="{(p[0] + q[0]) / 2:g}" y="{p[1] + label_dy:g}" text-anchor="middle">{esc(label)}</text>')
+            else:   # vertical only: never on the line itself
+                _, p, q = max(((abs(q[1] - p[1]), p, q) for p, q in zip(pts, pts[1:])), key=lambda s: s[0])
+                anchor = "start" if label_dx >= 0 else "end"
+                self.add(f'<text class="t3 halo" data-edge-label x="{p[0] + label_dx:g}" y="{(p[1] + q[1]) / 2 + 1:g}" text-anchor="{anchor}">{esc(label)}</text>')
         return self
 
     def lanes(self, labels, y0, h, gap=0, icons=None, x0=0, x1=None):
@@ -170,7 +177,8 @@ class Page:
 
     def legend(self, items, x=0, y=None, title="Legend"):
         """One-line legend of glyphs next to the diagram. items: (kind, arg, label) with kind in
-        swatch (node class, e.g. "c2" or "c2 ev-proposed") | edge (edge class, "" for the main flow) | icon (name) | text."""
+        swatch (node class, e.g. "c2" or "c2 ev-proposed") | edge (edge class, "" for the main flow) | icon (name) |
+        use (id of a symbol the page defines, centred on its origin like R8's "#mk-full", radius about 4 mm) | text."""
         y = self.h - 5 if y is None else y; s = f'<g class="legend" transform="translate({x:g} {y:g})">'; cx = 0
         if title: s += f'<text class="t3 b" x="0" y="0">{esc(title)}</text>'; cx = len(title) * T3 * 1.1 + 6
         for kind, arg, label in items:
@@ -179,6 +187,9 @@ class Page:
             elif kind == "icon":
                 if arg not in self.used: self.used.append(arg)
                 s += f'<use class="icon" href="#i-{arg}" x="{cx:g}" y="-4.9" width="6" height="6"/>'; cx += 8
+            elif kind == "use":
+                ref = arg if arg.startswith("#") else "#" + arg
+                s += f'<g transform="translate({cx + 2.6:g} -1.9) scale(.65)"><use href="{ref}"/></g>'; cx += 7.5
             s += f'<text class="t3" x="{cx:g}" y="0">{esc(label)}</text>'; cx += len(label) * T3 + 9
         if cx - 9 > self.w - x: print(f"opd_draw: legend is about {cx - 9:.0f} mm wide, stage has {self.w - x:g}; shorten it", file=sys.stderr)
         return self.add(s + "</g>")

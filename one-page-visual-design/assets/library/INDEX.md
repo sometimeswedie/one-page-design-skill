@@ -47,6 +47,7 @@ p.link(a, b); p.link(b, a, cls="loop", via="hv", label="what comes back")
 c = p.callout(1, 0, 150, 100, "Part", "one fact", "key number", cls="c2"); p.leader(c, (180, 170))
 p.table(250, 150, [40, 24], [["Food sales", "44,000"]], "lr", head=["Credit", "amount"])
 p.legend([("swatch", "c1", "floor staff"), ("edge", "loop", "rework"), ("icon", "alert", "exception")])
+# matrix marks the page defines itself (R8): ("use", "#mk-full", "fully covered")
 print(p.svg())                               # python3 build.py > frag.svgfrag
 ```
 It prints a warning when a label is wider than its node, a legend is wider than the stage, or a leader is steeper than 45 degrees. Keep the build script next to the page: a revision is then an edit and a re-run with `new_page.py --force`.

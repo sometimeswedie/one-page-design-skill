@@ -92,6 +92,7 @@ def main():
                  (ev if "<b>" in ev else f"<b>Evidence:</b> {ev}" if ev else "") + (f" <b>Open:</b> {oq}" if oq else ""))
     if a.owner is not None or a.evidence is not None or a.open_q is not None:
         t = sub1(t, "[owner, only if collaboration needs it]", esc(a.owner or ""))
+    if re.fullmatch(r"\d+(\.\d+)*", a.version): a.version = "v" + a.version   # "0.1" -> "v0.1"; the lint's meta-version check wants the v
     t = sub1(t, "<dd>v0.1</dd>", f"<dd>{a.version}</dd>")
     t = sub1(t, "<dd>2026-01-01</dd>", f"<dd>{a.date}</dd>")
     t = sub1(t, "[one-sentence description of what the diagram shows]", safe_title)
