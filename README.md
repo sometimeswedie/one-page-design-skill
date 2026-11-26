@@ -23,9 +23,12 @@ Do not use it for: prose executive summaries, single-page websites, slide decks,
 - **Light and dark themes**, WCAG contrast, colour-blind-safe palette, meaning never by colour alone.
 - **Brand tokens**: link a project's `tokens.css` and logo, with fallbacks.
 - **Nine layout recipes (R1 to R9)** plus a generator: `new_page.py --recipe R1 ... R9` or `--spec schedule.json` for a time-scaled swimlane with the critical path computed from data.
-- **Quality gates G1 to G10** and four operating modes (discovery, exploration, reference, revision) plus an unattended mode.
+- **Asset library**: 42 icons in one family, plus `opd_draw.py`, a small Python builder for nodes, connectors derived from the nodes, hairline lanes, callouts, tables and legends (`assets/library/INDEX.md`).
+- **Quality gates G1 to G10** and a route per mode: discovery, exploration, reference, revision, review only, unattended.
 
 ![The nine layout recipes](docs/images/layout-recipes.png)
+
+![The asset library: icons, connectors, components](docs/images/asset-library.png)
 
 ## Install
 
@@ -71,8 +74,8 @@ All examples were built with the skill's own workflow (`new_page.py`, edit, `ren
 one-page-visual-design/      the skill (install this folder)
   SKILL.md                   workflow, gates, reference map
   references/                principles, grammars, recipes, render loop, print, brand
-  assets/                    page-template.html, recipes R1-R9, lint fixture
-  scripts/                   new_page.py, render.py, lint_page.js, lanes_gantt.py
+  assets/                    page-template.html, recipes R1-R9, library (icons, index), lint fixture
+  scripts/                   new_page.py, render.py, lint_page.js, lanes_gantt.py, opd_draw.py
   agents/openai.yaml         Codex UI metadata (ignored by Claude Code)
   CHANGELOG.md
 examples/                    three example pages (HTML source + PNG + PDF)

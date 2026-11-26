@@ -2,6 +2,31 @@
 
 The talk's principles with timestamps are condensed in `references/one-page-principles.md`.
 
+## 2.1.0 - 2026-11-26
+Routing, a stronger visual system and a small asset library. Found by a workflow review and by building two new pages end to end with only the skill.
+
+### Added
+- **Route by mode** table in SKILL.md (which steps each mode runs and what it delivers, with a new **Review only** path) and a **Go back or stop** list that names the target step of each back edge and defines "no progress".
+- **Grammar to recipe:** a "Start from" column in `references/visual-grammars.md`; four grammars have no recipe and say `--recipe blank`.
+- **Asset library** (`assets/library/`): 42 original icons in one family (`icons.svg`), an index (`INDEX.md`), and `scripts/opd_draw.py`, a `Page` builder for nodes, connectors derived from the nodes, hairline lanes, callouts with 45 degree leaders, tables and glyph legends. `opd_draw.py --specimen` draws the kit.
+- **Template vocabulary:** head tier `.th`, neutral category `.c0`, `.node.key`, `.callout`, edge roles `.main` `.dep` `.loop`, `.leader` with a dot end, `.hatch`, tabular numerals.
+- `new_page.py`: `--status-note`, `--evidence`, `--open`, `--owner`, `--icons`; fits the title size to the masthead and warns on long titles and purposes.
+- `render.py --wire`: grayscale wireframe view for step 4. Lint: `placeholder-text` warns on leftover template text.
+
+### Changed
+- Every step exit names its gates; step 7 no longer exits on G8; G5, G6, G7 and G10 have owning steps. Wrong pointers fixed.
+- Look of the template, the nine recipes and the three examples: sentence-case heads instead of bold capitals, hairline lanes instead of filled slabs, callouts without cards, one leader geometry, arrowheads of one size, sentence-case sans metadata.
+- SKILL.md keeps the workflow; handoff detail moved to `references/render-and-critique-loop.md` section 8; `layout-recipes.md` no longer pastes the helper code or repeats the start command.
+
+### Fixed
+- A title or purpose of normal length spilled the masthead; `--force` wiped hand edits to footer and status; the footer placeholder could ship unnoticed; "grayscale first" had no way to be rendered; strokes on the stage edge were cut in half; `--recipe` help omitted R9.
+
+### Verification
+Recipes R1 to R9, the three examples and two new test pages (a process swimlane and a receipt anatomy with Turkish characters and the lira sign) pass `render.py --theme both --pdf --strict` with 0 errors and 0 warnings on macOS, Chrome 154. The lint fixture still exits 1.
+
+### Known limits
+No recipe yet for system map, hierarchy, state diagram and tension map. `docs/images/hero.png` still shows the 2.0 look. Not exercised: image generation, paper prints, Linux and Windows.
+
 ## 2.0.0 - 2026-10-03
 Upgrade of the 1.0 skill.
 
