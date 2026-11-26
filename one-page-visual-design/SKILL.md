@@ -52,19 +52,19 @@ Sparse evidence is a reason to discover, not permission to invent numbers, produ
 Each step has an exit condition. Do not start the next until it holds. Reference files are read at the step that names them.
 
 ### 0. Environment and brand check (2 minutes)
-- **Renderer:** `ls "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"` (or `which chromium google-chrome`). Without a browser you cannot run the loop; say so and deliver SVG plus the checklist below.
+- **Renderer:** `ls "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"` (or `which chromium google-chrome`). Without a browser you cannot run the loop; say so and deliver SVG plus the quality gates table below, checked by reading the source.
 - **Image tools:** note whether an image generator (for example an image-generation MCP server or API) is available and whether a credit rule exists. Not needed for most pages.
 - **Brand:** look for `brand/` (BRAND.md, tokens.css, logo/) and project instruction files. If present, read `references/brand-and-tokens.md` now. The brand guide's chart, line and logo rules win over template defaults.
 - **Target:** audience, medium and sheet (default A3 landscape, light for print, dark for screens). Sizes, type floors and PDF rules: `references/canvas-print-and-themes.md`.
 Exit: you know the renderer, brand status, sheet and theme(s).
 
 ### 1. Contract
-Write the title and one sentence: **This page helps [audience] understand or decide [specific thing] by showing [relationships].** Several independent subjects means several pages (a family of linked pages beats a miniature encyclopedia). Pick the primary type: concept, system, flow, state, spatial, comparison or production.
-Exit: a title that states the job, not a topic.
+Write the title and one sentence: **This page helps [audience] understand or decide [specific thing] by showing [relationships].** Several independent subjects means several pages (a family of linked pages beats a miniature encyclopedia).
+Exit: a title that states the job, not a topic (gate G1).
 
 ### 2. Information model (before any layout)
-Extract and reconcile: nouns (actors, objects, places), verbs (actions, transfers), rules (triggers, quantities, timing), states and transitions, relationships (sequence, causality, dependency, containment), feedback, exceptions and failure paths, evidence (source, decision, observation) and boundaries (what belongs on another page). Add at least one **concrete example** that exercises the model, and one **exception** the model must survive. Label every claim: Observed, Specified, Decided, Proposed, Assumed, Open. A connector that cannot be labelled with a relationship means the relationship is not understood. Template and question bank: `references/discovery-and-evidence.md`.
-Exit: model is consistent; unknowns are marked next to what they affect; numbers have sources.
+Extract and reconcile: nouns (actors, objects, places), verbs (actions, transfers), rules (triggers, quantities, timing), states and transitions, relationships (sequence, causality, dependency, containment), feedback, exceptions and failure paths, evidence (source, decision, observation) and boundaries (what belongs on another page). Add at least one **concrete example** that exercises the model, and one **exception** the model must survive. Label every claim: Observed, Specified, Decided, Proposed, Assumed, Open. A connector that cannot be labelled with a relationship means the relationship is not understood. Evidence labels, evidence table format and question bank: `references/discovery-and-evidence.md`.
+Exit: model is consistent; unknowns are marked next to what they affect; numbers have sources (gate G5).
 
 ### 3. Grammar and recipe
 Choose the form from the dominant relationship, not from taste: loop, flow, timeline or storyboard, system map, matrix, hierarchy, spatial map, state diagram, annotated anatomy, tension map (`references/visual-grammars.md`, including the shape test and quantity encodings). Then take the recipe its "Start from" column names and read only that recipe's section, the connector toolkit and "Adapting a recipe" in `references/layout-recipes.md`. Never bend the subject into the nearest recipe: a grammar whose row says `--recipe blank` starts from the empty template. At most two grammars, aligned on a shared axis. Do not default to a centred loop, numbered cards or a three-column poster.
@@ -77,11 +77,11 @@ python3 <skill>/scripts/new_page.py design/one-page/<slug>.html --recipe R1 --si
 python3 <skill>/scripts/new_page.py design/one-page/<slug>.html --spec schedule.json   # R9 time-scaled swimlane from your data
 ```
 (`--brand-css` and `--logo` link the brand files; recipes and the stage geometry are in `references/layout-recipes.md`.) Build the structure in **grayscale with real words**: nodes, connectors, quantities, the example and the exception. No illustration, no brand colour yet. Author in A3 millimetres inside the fixed stage (392 x 215; the viewBox must match, the lint's `svg-scale` checks it); hooks the lint relies on (`data-canvas`, `g.node[data-node]`, `[data-edge]`) are in `references/render-and-critique-loop.md`. Replace every sample word and delete anything that encodes nothing.
-Exit: `python3 <skill>/scripts/render.py page.html` runs (it writes to `render/` next to the page) and you can state the structure from the PNG.
+Exit: `python3 <skill>/scripts/render.py page.html` runs (it writes to `render/` next to the page) and you can state the structure from the PNG. No gate yet: a wireframe is allowed to fail the lint.
 
 ### 5. Structure and hierarchy pass (P1)
 Render, **look at the PNG**, then answer in one sentence what the page explains. Fix hierarchy first: one dominant element, three visibly different type tiers, reading path equals process order, legend next to what it explains, white space preserved, evidence status visible (solid decided, dashed proposed, dotted open). If detail does not fit: remove repetition and prose, group repeated structures, encode lists visually, link detail to another page, split genuine concepts. Never shrink type to fit.
-Exit: gates G1-G4 below pass by eye.
+Exit: gates G1-G4 below pass by eye, and G5 holds on the page (evidence status visible).
 
 ### 6. Legibility and lint loop (P2)
 ```bash
@@ -90,18 +90,18 @@ python3 <skill>/scripts/render.py page.html --region X,Y,W,H --zoom 3           
 python3 <skill>/scripts/render.py page.html --no-png --strict                   # exit 1 while errors remain
 ```
 Each iteration: render, look (glance, squint, trace), read tiles, read the lint, list at most five defects by root cause, fix causes, re-render. Stop rule: "Go back or stop" above. Procedure, plain Chrome fallback commands, failure-mode table and lint reference: `references/render-and-critique-loop.md`.
-Exit: 0 lint errors in every target theme, warnings fixed or justified, tiles readable.
+Exit: gates G6, G7 and G10 below: 0 lint errors in every target theme, warnings fixed or justified, tiles readable.
 
 ### 7. Illustration, icons and brand pass (P3)
 Only after structure is stable. Does the subject need a picture (an object, a place, an anchor)? If yes: SVG-built, supplied asset, or AI-generated hero with callouts as SVG on top, plus one icon family; if no, leave it out. Apply the brand bridge and logo. Rules, prompts, acceptance checks and provenance: `references/illustration-and-assets.md`, `references/brand-and-tokens.md`. Re-run the loop; images change contrast, dpi and whitespace.
-Exit: gates G8-G9 below.
+Exit: gate G9 below, and G6, G7 and G10 still pass after the re-run. No picture and no brand: G9 passes as "none found", say so in the handoff.
 
 ### 8. Export and hand over (P4)
 ```bash
 python3 <skill>/scripts/render.py page.html --theme both --pdf --scale 2 --strict
 ```
 Check the PDF: one page, correct size, text live, raster images >= 150 dpi (`pdfinfo`, `pdftoppm -r 100 -png file.pdf check`). Set status to `reference` only if readiness conditions hold. Write the handoff (below). Optionally run a cold-read test: give a fresh reader or sub-agent only the PNG and ask what it explains, how the flow runs, and what happens on failure.
-Exit: all gates pass; files named and listed.
+Exit: gate G8 passes on the PDF and G1-G7, G9 and G10 still pass; files named and listed.
 
 ## Quality gates (all must hold for delivery; the lint covers only part)
 | Gate | Check | Pass |
@@ -112,12 +112,12 @@ Exit: all gates pass; files named and listed.
 | G4 Trace | follow the main relationship without narration | order and direction unambiguous; exception path visible; a concrete example proves the model |
 | G5 Truth | evidence labels | sources/decisions/assumptions/open questions distinguishable; every number sourced |
 | G6 Legibility | lint `font-too-small`, tiles | >= 7/8/10/14 pt at A4/A3/A2/A1 (14 px screen); three type tiers; text never shrunk to fit |
-| G7 Contrast and access | lint `low-contrast`, light and dark | text 4.5:1 (large 3:1); meaning never by colour alone; svg has `aria-label` |
+| G7 Contrast and access | lint `low-contrast`, light and dark; `aria-label` by reading the source (not linted) | text 4.5:1 (large 3:1); meaning never by colour alone; svg has `aria-label` |
 | G8 Print | PDF check | 1 page, right size, images >= 150 dpi, nothing within 6 mm of the edge, date/version/status present |
 | G9 Brand | brand files, if any | tokens, fonts, logo variant, clear space and chart rules applied; exceptions recorded |
 | G10 Boundary | page count and density | one page at the intended size; <= ~320 words; whitespace >= 25%; detail linked, not crammed |
 
-## Known failure modes (fixes in the render reference)
+## Known failure modes (definitions: `references/visual-grammars.md`, Common failures; fixes by lint id: `references/render-and-critique-loop.md`, section 6)
 Posterized prose; diagram wallpaper (arrows with no relationship); equal-weight soup; decorative metaphor; miniature encyclopedia; orphan legend; card collage; false certainty (invented numbers); text overflowing its node; illegible small type; overdense page; weak hierarchy; ugly connectors (diagonals mixed with elbows, lines through nodes, floating ends, several arrowheads); inconsistent icon style; brand colour used as category; AI illustration with wrong part counts or baked-in text; PDF that differs from the screen; a diagram silently scaled by a wrong viewBox; one device carrying two meanings (dashes for both status and flow); several accents competing.
 
 ## Handoff (what to leave behind)
