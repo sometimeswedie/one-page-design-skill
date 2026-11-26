@@ -1,29 +1,35 @@
-<!-- recipe R1-swimlane: swimlane process flow. Inner markup for the template's stage <svg viewBox="0 0 392 215"> (A3 mm). Sample words are placeholders. See references/layout-recipes.md -->
-<text class="t3" x="60" y="8" text-anchor="middle" style="font-weight:700">DEFINE</text>
-<text class="t3" x="119" y="8" text-anchor="middle" style="font-weight:700">PROCURE</text>
-<text class="t3" x="178" y="8" text-anchor="middle" style="font-weight:700">MAKE</text>
-<text class="t3" x="237" y="8" text-anchor="middle" style="font-weight:700">ASSEMBLE</text>
-<text class="t3" x="296" y="8" text-anchor="middle" style="font-weight:700">VERIFY</text>
-<text class="t3" x="355" y="8" text-anchor="middle" style="font-weight:700">RELEASE</text>
-<rect x="0" y="16" width="392" height="44" rx="2" fill="var(--panel)"/>
-<text class="t3" x="3" y="22" style="font-weight:700">ENGINEERING</text>
-<rect x="0" y="62" width="392" height="44" rx="2" fill="var(--panel)"/>
-<text class="t3" x="3" y="68" style="font-weight:700">SOURCING</text>
-<rect x="0" y="108" width="392" height="44" rx="2" fill="var(--panel)"/>
-<text class="t3" x="3" y="114" style="font-weight:700">FACTORY</text>
-<rect x="0" y="154" width="392" height="44" rx="2" fill="var(--panel)"/>
-<text class="t3" x="3" y="160" style="font-weight:700">QUALITY</text>
-<g class="node c1" data-node transform="translate(38 31)"><rect width="44" height="18" rx="2.4"/><text class="t2" x="22" y="8.2" text-anchor="middle">Freeze design</text><text class="t3" x="22" y="12.6" text-anchor="middle">drawings + BOM</text></g>
-<g class="node c3" data-node transform="translate(97 77)"><rect width="44" height="18" rx="2.4"/><text class="t2" x="22" y="8.2" text-anchor="middle">Order parts</text><text class="t3" x="22" y="12.6" text-anchor="middle">long-lead first</text></g>
-<g class="node c2" data-node transform="translate(156 123)"><rect width="44" height="18" rx="2.4"/><text class="t2" x="22" y="8.2" text-anchor="middle">Machine</text><text class="t3" x="22" y="12.6" text-anchor="middle">CNC cell</text></g>
-<g class="node c2" data-node transform="translate(215 123)"><rect width="44" height="18" rx="2.4"/><text class="t2" x="22" y="8.2" text-anchor="middle">Assemble</text><text class="t3" x="22" y="12.6" text-anchor="middle">airframe + avionics</text></g>
-<g class="node c4" data-node transform="translate(274 169)"><rect width="44" height="18" rx="2.4"/><text class="t2" x="22" y="8.2" text-anchor="middle">Test & inspect</text><text class="t3" x="22" y="12.6" text-anchor="middle">vs. spec</text></g>
-<g class="node c1" data-node transform="translate(333 31)"><rect width="44" height="18" rx="2.4"/><text class="t2" x="22" y="8.2" text-anchor="middle">Release</text><text class="t3" x="22" y="12.6" text-anchor="middle">ship + support</text></g>
-<path class="edge" data-edge d="M82 40 H86.5 Q89.5 40 89.5 43 V83 Q89.5 86 92.5 86 H97"/>
-<path class="edge" data-edge d="M141 86 H145.5 Q148.5 86 148.5 89 V129 Q148.5 132 151.5 132 H156"/>
-<path class="edge" data-edge d="M200 132 H215"/>
-<path class="edge" data-edge d="M259 132 H263.5 Q266.5 132 266.5 135 V175 Q266.5 178 269.5 178 H274"/>
-<path class="edge" data-edge d="M318 178 H322.5 Q325.5 178 325.5 175 V43 Q325.5 40 328.5 40 H333"/>
-<path class="edge loop" data-edge d="M296 187 V192 H178 V141"/>
-<text class="t3 halo" data-edge-label x="237" y="190.6" text-anchor="middle">rework if out of tolerance</text>
-<g class="legend" transform="translate(0 207)"><text class="t3" x="0" y="0" style="font-weight:700">LEGEND</text><text class="t3" x="20" y="0">lane = owner, colour = work type, dashed accent line = rework loop, read left to right</text></g>
+<!-- recipe R1-swimlane: swimlane process flow. Inner markup for the template's stage <svg viewBox="0 0 392 215"> (A3 mm). Sample words are placeholders. Built with scripts/opd_draw.py. See references/layout-recipes.md -->
+<defs><symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4.5L16.5 4 20 7.5 8.5 19zM14.5 6L18 9.5"/></symbol><symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5h2.5l2.2 10h9.8l2-7H6.5"/><circle cx="9" cy="18.5" r="1.5"/><circle cx="16.5" cy="18.5" r="1.5"/></symbol><symbol id="i-factory" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V10l5 3.5V10l5 3.5V10l5 3.5v-9h3V20zM7 16.5h2M12 16.5h2"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/></symbol></defs>
+<text class="th" x="60" y="8" text-anchor="middle">Define</text>
+<text class="th" x="119" y="8" text-anchor="middle">Procure</text>
+<text class="th" x="178" y="8" text-anchor="middle">Make</text>
+<text class="th" x="237" y="8" text-anchor="middle">Assemble</text>
+<text class="th" x="296" y="8" text-anchor="middle">Verify</text>
+<text class="th" x="355" y="8" text-anchor="middle">Release</text>
+<line class="rule" x1="0" y1="14" x2="392" y2="14"/>
+<use class="icon" href="#i-pencil" x="0" y="17.2" width="6.4" height="6.4"/>
+<text class="t2" x="8.6" y="22">Engineering</text>
+<line class="rule" x1="0" y1="60" x2="392" y2="60"/>
+<use class="icon" href="#i-cart" x="0" y="63.2" width="6.4" height="6.4"/>
+<text class="t2" x="8.6" y="68">Sourcing</text>
+<line class="rule" x1="0" y1="106" x2="392" y2="106"/>
+<use class="icon" href="#i-factory" x="0" y="109.2" width="6.4" height="6.4"/>
+<text class="t2" x="8.6" y="114">Factory</text>
+<line class="rule" x1="0" y1="152" x2="392" y2="152"/>
+<use class="icon" href="#i-search" x="0" y="155.2" width="6.4" height="6.4"/>
+<text class="t2" x="8.6" y="160">Quality</text>
+<line class="rule" x1="0" y1="198" x2="392" y2="198"/>
+<g class="node c1" data-node transform="translate(38 30)"><rect width="44" height="18" rx="2.4"/><text class="t2" x="22" y="8.2" text-anchor="middle">Freeze design</text><text class="t3" x="22" y="12.8" text-anchor="middle">drawings + BOM</text></g>
+<g class="node c3" data-node transform="translate(97 76)"><rect width="44" height="18" rx="2.4"/><text class="t2" x="22" y="8.2" text-anchor="middle">Order parts</text><text class="t3" x="22" y="12.8" text-anchor="middle">long-lead first</text></g>
+<g class="node c2" data-node transform="translate(156 122)"><rect width="44" height="18" rx="2.4"/><text class="t2" x="22" y="8.2" text-anchor="middle">Machine</text><text class="t3" x="22" y="12.8" text-anchor="middle">CNC cell</text></g>
+<g class="node c2" data-node transform="translate(215 122)"><rect width="44" height="18" rx="2.4"/><text class="t2" x="22" y="8.2" text-anchor="middle">Assemble</text><text class="t3" x="22" y="12.8" text-anchor="middle">airframe + avionics</text></g>
+<g class="node c4" data-node transform="translate(274 168)"><rect width="44" height="18" rx="2.4"/><text class="t2" x="22" y="8.2" text-anchor="middle">Test &amp; inspect</text><text class="t3" x="22" y="12.8" text-anchor="middle">vs. spec</text></g>
+<g class="node c1" data-node transform="translate(333 30)"><rect width="44" height="18" rx="2.4"/><text class="t2" x="22" y="8.2" text-anchor="middle">Release</text><text class="t3" x="22" y="12.8" text-anchor="middle">ship + support</text></g>
+<path class="edge" data-edge d="M82 39 L87 39 Q89.5 39 89.5 41.5 L89.5 82.5 Q89.5 85 92 85 L97 85"/>
+<path class="edge" data-edge d="M141 85 L146 85 Q148.5 85 148.5 87.5 L148.5 128.5 Q148.5 131 151 131 L156 131"/>
+<path class="edge" data-edge d="M200 131 L215 131"/>
+<path class="edge" data-edge d="M259 131 L264 131 Q266.5 131 266.5 133.5 L266.5 174.5 Q266.5 177 269 177 L274 177"/>
+<path class="edge" data-edge d="M318 177 L323 177 Q325.5 177 325.5 174.5 L325.5 41.5 Q325.5 39 328 39 L333 39"/>
+<path class="edge loop" data-edge d="M296 186 L296 189.5 Q296 192 293.5 192 L180.5 192 Q178 192 178 189.5 L178 140"/>
+<text class="t3 halo" data-edge-label x="237" y="190.4" text-anchor="middle">rework if out of tolerance</text>
+<g class="legend" transform="translate(0 210)"><text class="t3 b" x="0" y="0">Legend</text><g class="node c1" transform="translate(16.89 -4.1)"><rect width="9" height="5" rx="1"/></g><text class="t3" x="28.39" y="0">engineering</text><g class="node c3" transform="translate(55.54 -4.1)"><rect width="9" height="5" rx="1"/></g><text class="t3" x="67.04" y="0">sourcing</text><g class="node c2" transform="translate(89.24 -4.1)"><rect width="9" height="5" rx="1"/></g><text class="t3" x="100.74" y="0">factory</text><g class="node c4" transform="translate(121.29 -4.1)"><rect width="9" height="5" rx="1"/></g><text class="t3" x="132.79" y="0">quality</text><path class="edge" data-edge-free d="M153.34 -1.4 H166.34"/><text class="t3" x="168.84" y="0">handoff</text><path class="edge loop" data-edge-free d="M189.39 -1.4 H202.39"/><text class="t3" x="204.89" y="0">rework loop</text></g>

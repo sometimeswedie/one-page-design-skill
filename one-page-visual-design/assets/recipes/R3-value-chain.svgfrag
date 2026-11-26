@@ -1,5 +1,5 @@
 <!-- recipe R3-value-chain: value chain: width = lead time, height = cost share. Inner markup for the template's stage <svg viewBox="0 0 392 215"> (A3 mm). Sample words are placeholders. See references/layout-recipes.md -->
-<text class="t3" x="0" y="6" style="font-weight:700">LEAD TIME (width = days)</text>
+<text class="t3 b" x="0" y="6">Lead time (width = days)</text>
 <g class="node c1" data-node transform="translate(0 10)"><polygon points="0,0 26.8333,0 31.8333,11 26.8333,22 0,22"/><text class="t2" x="15.9167" y="12.4" text-anchor="middle">Design</text></g>
 <text class="t3" x="15.9167" y="38" text-anchor="middle">10 days</text>
 <g class="node c1" transform="translate(0 172.4)"><rect width="31.8333" height="17.6" rx="1.5"/></g><text class="t2" x="15.9167" y="169.9" text-anchor="middle">8%</text>
@@ -18,5 +18,5 @@
 <g class="node c1" data-node transform="translate(328.333 10)"><polygon points="0,0 58.6667,0 63.6667,11 58.6667,22 0,22 5,11"/><text class="t2" x="31.8333" y="12.4" text-anchor="middle">Deliver</text></g>
 <text class="t3" x="360.167" y="38" text-anchor="middle">20 days</text>
 <g class="node c1" transform="translate(328.333 159.2)"><rect width="63.6667" height="30.8" rx="1.5"/></g><text class="t2" x="360.167" y="156.7" text-anchor="middle">14%</text>
-<line class="rule" x1="0" x2="392" y1="190" y2="190"/><text class="t3" x="0" y="196" style="font-weight:700">COST SHARE (height = % of unit cost)</text>
+<line class="rule" x1="0" x2="392" y1="190" y2="190"/><text class="t3 b" x="0" y="196">Cost share (height = % of unit cost)</text>
 <text class="t3" x="0" y="52">Same x-axis for both rows: the long stage and the expensive stage are different stages, and both are visible at a glance.</text>

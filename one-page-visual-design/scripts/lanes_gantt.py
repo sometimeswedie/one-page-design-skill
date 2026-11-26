@@ -81,17 +81,18 @@ def build(spec):
 
     o = []
     # ---- axis, lanes
-    o.append(f'<text class="t3" x="0" y="6" style="font-weight:700">{escape(str(ax["label"]).upper())}</text>')
+    o.append(f'<text class="t3 b" x="0" y="6">{escape(str(ax["label"])[:1].upper() + str(ax["label"])[1:])}</text>')
     t = ax["start"]
     while t <= ax["end"] + 1e-9:
         o.append(f'<line class="rule" x1="{X(t):g}" x2="{X(t):g}" y1="9" y2="{bottom:g}" stroke-dasharray=".8 1.4"/><text class="t3" x="{X(t):g}" y="6" text-anchor="middle">{t:g}</text>')
         t += ax["step"]
     for i, l in enumerate(lanes):
         h = lane_h[i]
-        o.append(f'<rect x="0" y="{ytop[i]:g}" width="392" height="{h:g}" rx="2" fill="var(--panel)" opacity=".6"/>')
-        words = l["label"].upper().split(); line1, line2 = l["label"].upper(), ""
-        if len(line1) * T3 > 34 and len(words) > 1: line1, line2 = words[0], " ".join(words[1:])
-        o.append(f'<text class="t3" x="3" y="{ytop[i] + 6:g}" style="font-weight:700">{escape(line1)}</text>' + (f'<text class="t3" x="3" y="{ytop[i] + 10.4:g}" style="font-weight:700">{escape(line2)}</text>' if line2 else ""))
+        o.append(f'<line class="rule" x1="0" y1="{ytop[i] - 1:g}" x2="392" y2="{ytop[i] - 1:g}"/>')   # lanes are hairlines, not slabs
+        words = l["label"].split(); line1, line2 = l["label"], ""
+        if len(line1) * T2 > 36 and len(words) > 1: line1, line2 = words[0], " ".join(words[1:])
+        o.append(f'<text class="t2" x="0" y="{ytop[i] + 6.5:g}">{escape(line1)}</text>' + (f'<text class="t2" x="0" y="{ytop[i] + 11.5:g}">{escape(line2)}</text>' if line2 else ""))
+    o.append(f'<line class="rule" x1="0" y1="{bottom + 1:g}" x2="392" y2="{bottom + 1:g}"/>')
     for m in ms:
         o.append(f'<line class="rule" x1="{X(m["at"]):g}" x2="{X(m["at"]):g}" y1="9" y2="{bottom + 2:g}" stroke="var(--ink-3)" stroke-dasharray="1.6 1.2"/>')
     # ---- tasks
@@ -99,7 +100,7 @@ def build(spec):
         t = i["t"]; li = lane_idx[t["lane"]]; cls = t.get("cls", f"c{li % 6 + 1}")
         ev = {"proposed": " ev-proposed", "open": " ev-open"}.get(t.get("status", ""), "")
         y = ytop[li] + 1.5 + (lane_h[li] - (nrows[li] * pitch + 3)) / 2 + i["row"] * pitch; i["y"], i["yc"] = y, y + bh / 2
-        st = ' style="stroke:var(--accent);stroke-width:1.2px"' if t.get("critical") else ""
+        st = ""; ev += " key" if t.get("critical") else ""
         txt = ""
         if i["il"] and i["isub"]:
             txt = f'<text class="t2" x="{i["w"] / 2:g}" y="{bh / 2 - 0.6:g}" text-anchor="middle">{escape(t["label"])}</text><text class="t3" x="{i["w"] / 2:g}" y="{bh / 2 + 4:g}" text-anchor="middle">{escape(t["sub"])}</text>'
@@ -130,10 +131,10 @@ def build(spec):
     # ---- milestone pills (rules were drawn earlier, under the bars)
     for m in ms:
         x = X(m["at"])
-        o.append(f'<g class="node c1" data-node transform="translate({x - 9:g} {bottom + 2:g})"><rect width="18" height="8" rx="1.5"/><text class="t2" x="9" y="5.7" text-anchor="middle">{escape(m["label"])}</text></g>'
+        o.append(f'<g class="node c0" data-node transform="translate({x - 9:g} {bottom + 2:g})"><rect width="18" height="8" rx="1.5"/><text class="t2" x="9" y="5.7" text-anchor="middle">{escape(m["label"])}</text></g>'
                  + (f'<text class="t3" x="{x:g}" y="{bottom + 15:g}" text-anchor="middle">{escape(m["text"])}</text>' if m.get("text") else ""))
     if spec.get("legend"):
-        o.append(f'<g class="legend"><text class="t3" x="0" y="{H - 5:g}" style="font-weight:700">LEGEND</text><text class="t3" x="20" y="{H - 5:g}">{escape(spec["legend"])}</text></g>')
+        o.append(f'<g class="legend"><text class="t3 b" x="0" y="{H - 5:g}">Legend</text><text class="t3" x="16" y="{H - 5:g}">{escape(spec["legend"])}</text></g>')
     return "\n".join(o)
 
 
