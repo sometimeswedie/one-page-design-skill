@@ -181,5 +181,5 @@
    "text": "release done"
   }
  ],
- "legend": "lane = owner, bar length = days to scale, accent outline = critical path (longest chain), G = gate"
+ "legend": "lane = owner, bar length = days to scale, accent outline = critical path (longest chain), dashed line = rework, G = gate"
 }
