@@ -31,6 +31,23 @@ Inspect available project material first, then pick one:
 
 Sparse evidence is a reason to discover, not permission to invent numbers, product philosophy or a brand.
 
+### Route by mode
+| Mode | Steps to run | Stop and deliver |
+|---|---|---|
+| Discovery | 0, 1, 2 | the discovery outcome (`references/discovery-and-evidence.md`); step 4 only if a wireframe sharpens a question |
+| Exploration | 0 to 8 | the page with status `exploration`, open questions first |
+| Reference | 0 to 8 | the page with status `reference`, only if the six readiness conditions hold; otherwise an exploration |
+| Revision | 0, then 2 with the marks as change requests, then 5 to 8; redo 3 only if a mark changes the dominant relationship | the page with the version bumped, the old one in `archive/` |
+| Review only | 0, then render the existing page with the step 6 commands and `--out <scratch folder>` | a pass or fail line per gate G1-G10 with the evidence; change no file of the page |
+| Unattended | as Exploration; never ask, never promote to `reference` | as Exploration |
+
+### Go back or stop (do not push on)
+- **Step 1, no title can be written:** switch to Discovery. A page built on an unknown job gets polished and is still wrong.
+- **Step 5 or 6, the content does not fit:** go back to step 3 if the shape is wrong, or to step 2 to cut or split the model. Shrinking type hides the problem.
+- **Step 6, no progress:** four iterations in a row with no drop in the count of lint errors plus listed defects. Stop and report what is stuck; go back to step 2 only if the user agrees to cut or split.
+- **Step 7, the picture or brand breaks a gate that passed:** go back to step 6 and loop again before exporting.
+- **Step 0, no browser:** steps 4 to 6 cannot reach their exits. Deliver the SVG with status `exploration` and say which gates were not checked.
+
 ## Workflow
 Each step has an exit condition. Do not start the next until it holds. Reference files are read at the step that names them.
 
@@ -72,7 +89,7 @@ python3 <skill>/scripts/render.py page.html --theme both --tiles 2x2 --zoom 2   
 python3 <skill>/scripts/render.py page.html --region X,Y,W,H --zoom 3           # box=[x,y,w,h] from a lint finding
 python3 <skill>/scripts/render.py page.html --no-png --strict                   # exit 1 while errors remain
 ```
-Each iteration: render, look (glance, squint, trace), read tiles, read the lint, list at most five defects by root cause, fix causes, re-render. Stop after four iterations of one pass without progress and report what is stuck (usually the model is too big: cut or split). Procedure, plain Chrome fallback commands, failure-mode table and lint reference: `references/render-and-critique-loop.md`.
+Each iteration: render, look (glance, squint, trace), read tiles, read the lint, list at most five defects by root cause, fix causes, re-render. Stop rule: "Go back or stop" above. Procedure, plain Chrome fallback commands, failure-mode table and lint reference: `references/render-and-critique-loop.md`.
 Exit: 0 lint errors in every target theme, warnings fixed or justified, tiles readable.
 
 ### 7. Illustration, icons and brand pass (P3)
