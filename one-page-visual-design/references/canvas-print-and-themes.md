@@ -26,11 +26,12 @@ Decision rule: wall page for a team room = A2 or A1; shared by hand or on a desk
 |---|---|---|---|
 | Title | what the page is for | 30 pt bold | `h1` |
 | Purpose | one sentence, audience + subject + relationships | 12 pt | `.purpose` |
-| Tier 1 | stage / section heads, key figures | 18 pt (figures up to 34 pt) | `.t1`, `.num` |
+| Tier 1 | the one or two section statements, key figures | 18 pt (figures up to 34 pt) | `.t1`, `.num` |
+| Heads | stage, column, lane and band heads, sentence case | 13 pt bold | `.th` |
 | Tier 2 | node labels, axis labels | 11 pt, semibold | `.t2` |
 | Tier 3 | annotations, units, sources, metadata | 8.5 pt, never below 8 | `.t3`, `.meta`, `.foot` |
 
-Three tiers means three clearly different sizes (ratio >= 1.5), not five similar ones. Use one display family and one text family at most, plus a mono face for metadata only. Numbers that carry the story get tier-1 size; units stay tier 3.
+Three tiers means three clearly different sizes (ratio >= 1.5), not five similar ones. Use one display family and one text family at most; mono only for content that is code or a printed receipt. Heads are sentence case: bold capitals at label size read as noise, not as a tier. Figures in columns use tabular numerals (`.tn`). Numbers that carry the story get tier-1 size; units stay tier 3.
 
 ## 4. Print and PDF
 - `render.py page.html --pdf` prints a vector PDF at the CSS `@page` size with backgrounds, no header/footer, one page (`pdf-pages` error otherwise). Chrome embeds fonts and keeps SVG as vector.

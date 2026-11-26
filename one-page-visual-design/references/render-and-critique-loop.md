@@ -22,6 +22,7 @@ Standard library only, needs Chrome/Chromium (looks in the usual macOS, Linux an
 ```bash
 python3 <skill>/scripts/render.py page.html                       # light PNG + lint -> ./render/
 python3 <skill>/scripts/render.py page.html --theme both --pdf    # + dark, + vector PDF at the @page size
+python3 <skill>/scripts/render.py page.html --wire                # grayscale wireframe view for step 4: colour and accent become ink
 python3 <skill>/scripts/render.py page.html --scale 0.5           # glance view of a big sheet (A1L -> 1590x1123)
 python3 <skill>/scripts/render.py page.html --tiles 2x2 --zoom 2  # read small type (each tile is a crisp re-render, not an upscale)
 python3 <skill>/scripts/render.py page.html --region 120,340,400,200 --zoom 3   # box=[x,y,w,h] printed by the lint
@@ -48,9 +49,9 @@ pdftoppm -r 100 -png page.pdf page-print                                        
 ```
 `--window-size` must equal the canvas size in CSS px (table above). `pdftoppm`/`pdfinfo` come with poppler (`brew install poppler`).
 
-Gotchas observed on this Mac (Chrome 154):
+Gotchas observed on macOS with Chrome 154:
 1. New headless makes the **layout viewport about 87 px shorter** than `--window-size` height. A fixed mm/px canvas still screenshots whole; anything sized with `vh` or `100%` height does not. Use fixed sizes.
-2. Headless **inherits the OS appearance** (this Mac is dark, so `prefers-color-scheme: dark` is true by default). `--blink-settings=preferredColorScheme=` is unreliable. Drive the theme with `?theme=light|dark` plus `[data-theme]` (the template does), or use render.py (emulates the media feature).
+2. Headless **inherits the OS appearance** (on a dark-mode machine `prefers-color-scheme: dark` is true by default). `--blink-settings=preferredColorScheme=` is unreliable. Drive the theme with `?theme=light|dark` plus `[data-theme]` (the template does), or use render.py (emulates the media feature).
 3. `--no-pdf-header-footer` removes the date/title/URL header. The old `--print-to-pdf-no-header` is ignored.
 4. `--dump-dom` snapshots at load; timers and async work are not awaited, and `--virtual-time-budget` did not change that. Use `render.py --freeze`.
 5. A fresh `--user-data-dir` with plain `--screenshot`/`--print-to-pdf` writes the file in under a second and then **never exits** (observed while the user's own Chrome was open). Omit the flag, or let render.py manage the process (it launches its own profile and kills Chrome when done).
@@ -63,7 +64,7 @@ Gotchas observed on this Mac (Chrome 154):
 P0 wireframe -> P1 structure -> P2 legibility -> P3 illustration + brand -> P4 export
    each pass:  render -> LOOK -> test -> lint -> list <=5 defects -> fix root causes -> render
 ```
-- **P0 wireframe:** grayscale, real words, no illustration, no brand colour. Judge only structure and hierarchy. Cheap to throw away (Librande shows rough black-and-white pages first).
+- **P0 wireframe:** `--wire` render (grayscale), real words, no illustration. Judge only structure and hierarchy. Cheap to throw away (Librande shows rough black-and-white pages first).
 - **P1 structure:** model correct, grammar right, reading path obvious, example and exception present.
 - **P2 legibility:** lint clean at the target size, tiles read, contrast and type tiers fine in light and dark.
 - **P3 illustration + brand:** only after structure is stable; re-run lint (images add contrast and dpi risks).
@@ -89,7 +90,8 @@ Stop when the gates in SKILL.md pass. After 4 iterations of one pass without pro
 - **Light/dark parity:** both themes keep hierarchy and contrast; images and logos have a variant that works on each background.
 - **Print reality:** look at the PDF raster (`pdftoppm`), not only the screen PNG; check bleed of tint panels near the trim and that nothing important is within 6 mm of the edge.
 - **Truth:** proposed/assumed/open items look different from decided ones; the numbers on the page match the source. If *every* number is assumed, say so once in the masthead status and keep dashes for what differs from that default, otherwise the dashes stop carrying information.
-- **One channel, one meaning:** node outline dash = evidence status, connector dash = flow type; check they still differ in grayscale. One accent per view.
+- **One channel, one meaning:** node outline dash = evidence status, connector dash = flow type; check they still differ in grayscale (`--wire`). One accent per view (`.node.key`).
+- **Heads and weight:** heads are `.th` in sentence case; no bold capitals at label size; lanes and callouts are hairlines, not filled boxes, so the nodes or the hero stay the heaviest marks.
 
 ## 6. Failure modes and fixes
 | Symptom | Usual cause | Fix |
@@ -102,6 +104,8 @@ Stop when the gates in SKILL.md pass. After 4 iterations of one pass without pro
 | `edge-crosses-node` | a flow skips a tier or lane | put each node in the tier/lane where it is consumed, or route through the gutter between nodes |
 | `edge-crosses-text` | label placed on the path | put labels on the segment with a halo (`data-edge-label`), or beside it |
 | `connector-tangle` (> 6 crossings) | node order ignores the flows | reorder nodes by their neighbours (barycentre), group, or split the page |
+| `placeholder-text` | template text in [brackets] left in the footer, title or purpose | pass `--evidence`, `--open`, `--owner`, `--purpose` to `new_page.py`, or replace the text |
+| masthead `text-spills-box` | title or purpose too long for the 28 mm masthead | title on one line (about 55 characters at A3 landscape; `new_page.py` fits the size and warns), purpose at most two lines |
 | `prose-block`, `dense` | paragraphs, comprehensive coverage | convert to label + number + 1-line annotation; move detail to a linked page |
 | `no-whitespace` | everything filled | delete the least important tier-3 items; enlarge margins; split |
 | `weak-hierarchy` | all text similar in size | enforce 3 tiers with ratio >= 1.5 between tiers and title >= 2.2x body |
@@ -118,8 +122,13 @@ Stop when the gates in SKILL.md pass. After 4 iterations of one pass without pro
 ## 7. Lint reference (`scripts/lint_page.js`)
 Browser-side, no DOM changes, returns `{ok, canvas, errors[], warnings[], info{}}`; every finding has `id`, `msg`, `box`.
 - **Errors** (block delivery): `canvas-size`, `font-too-small`, `text-outside-canvas`, `svg-clipped`, `low-contrast`, `text-spills-box`, `clipped-content`, `text-overlap`, `svg-text-overflow`, `img-broken`, `img-low-res`.
-- **Warnings** (fix or justify in the handoff): `svg-scale`, `graphic-contrast`, `page-scrolls`, `near-edge`, `prose-block` (> 28 words in one block), `font-missing`, `node-tight`, `node-overlap`, `edge-floating-end`, `edge-crosses-node`, `edge-crosses-text`, `connector-tangle`, `img-soft`, `weak-hierarchy`, `no-title`, `meta-date`, `meta-version`, `meta-status`, `dense` (> 320 words), `no-whitespace` (< 25% empty), `many-hues` (> 7).
+- **Warnings** (fix or justify in the handoff): `svg-scale`, `graphic-contrast`, `page-scrolls`, `near-edge`, `placeholder-text`, `prose-block` (> 28 words in one block), `font-missing`, `node-tight`, `node-overlap`, `edge-floating-end`, `edge-crosses-node`, `edge-crosses-text`, `connector-tangle`, `img-soft`, `weak-hierarchy`, `no-title`, `meta-date`, `meta-version`, `meta-status`, `dense` (> 320 words), `no-whitespace` (< 25% empty), `many-hues` (> 7).
 - `info`: words, text items, type tiers (pt), title/body ratio, whitespace %, hue families, minimum contrast.
 - Thresholds: minimum text size 7 / 8 / 10 / 14 pt at A4 / A3 / A2 / A1 (14 px for screen sizes); contrast 4.5:1 (3:1 for text >= 24 px or bold >= 18.66 px). They are floors, not targets.
 - The lint cannot judge meaning. A page can pass every check and still say nothing; steps 2-4 of the loop are not optional.
 - Heuristic limits: contrast is skipped over gradients/images; SVG text backgrounds come from the shape under the text centre; word and whitespace budgets are advisory. It does not see a legend label running into the next glyph, an edge label sitting between two parallel lines, or two meanings sharing one dash style: look for those by eye (section 5).
+
+## 8. Handoff
+- Files: `<slug>.html` (source, editable, content separate from styling; plus the `opd_draw.py` build script if one was used), `render/` PNG and PDF for each theme, `assets/` with provenance for any generated image.
+- A short `handoff.md`: status, version, date, the page-contract sentence, how to read the page (30 words), evidence table path, open questions and assumptions (first), lint summary and exceptions, gates not checked (if any), critique log (one line per iteration), brand files used, print instructions (sheet, 100% scale, leave margins), and how to return marks: **print, annotate in pencil, photograph or scan, send back**; marks become change requests for the next version.
+- Version every iteration (`v0.1`, `v0.2`) and keep the previous reference in `archive/`. Never overwrite a printed version without bumping it.

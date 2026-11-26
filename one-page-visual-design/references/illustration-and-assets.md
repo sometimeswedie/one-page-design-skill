@@ -15,7 +15,7 @@ If you cannot say what information the picture encodes (shape, scale, position o
 1. **SVG built from primitives** (rectangles, circles, paths): perfectly editable, themeable, sharp at any size. Good for schematic top/side views and plans.
 2. **Supplied assets** (project photos, CAD renders, logos in `brand/`): authoritative for shape. Prefer these as reference input for option 3.
 3. **AI-generated illustration** (an image-generation tool or API): for a hero when no asset exists. Generate the *picture only*; callouts, labels and numbers are SVG on top.
-4. **Icons:** one hand-built SVG family (below). Do not generate icons one at a time with an image model.
+4. **Icons:** the one SVG family in `assets/library/icons.svg` (below). Do not generate icons one at a time with an image model.
 
 ## 3. Capability check (do this once, before planning a generated hero)
 1. Which image tools exist in this session? In Codex the built-in `imagegen` skill / `image_gen` tool is the default (it saves under `$CODEX_HOME/generated_images/`; copy the chosen file into the project's `assets/`, never leave a referenced asset there). In Claude Code, look at the tool list (for example an MCP image tool with `generate_image`, `remove_background`, `upscale_image`) and at project docs (`brand/`, README, AGENTS.md/CLAUDE.md) for a media prompt kit, approved models and a credit rule. Prior generations in the repo usually encode tool and model in their file names: reuse the winner for consistency.
@@ -49,21 +49,16 @@ View it at 100% (use `--region` on the page and the raw file), against the refer
 - **Files:** keep them in `assets/` next to the page and reference them relatively. A 1-3 MB hero is fine; a page whose assets total tens of MB is not a deliverable. If the HTML must be single-file, base64 the images last, and only if small.
 - **Placement:** inside the stage SVG: `<image href="assets/hero.png" x="128" y="30" width="136" height="170" preserveAspectRatio="xMidYMid meet"/>` plus an invisible `<rect data-anchor ...>` of the same box for leader lines. Both the lint and render.py load it.
 - **Dark theme:** transparent PNGs with dark outlines vanish on dark. Use a plate, a theme-specific file, or an outline that works on both (`<image class="hero-light">` / `.hero-dark` toggled by `[data-theme]`).
-- Run `python3 scripts/render.py page.html --theme both --tiles 2x2` after adding images; they change contrast, dpi and whitespace.
+- Run `python3 <skill>/scripts/render.py page.html --theme both --tiles 2x2` after adding images; they change contrast, dpi and whitespace.
 
 ## 7. Icons (one family)
-Hand-build them in the same 24-unit grid, one stroke weight, round caps and joins, no fills, `currentColor`. Reuse via `<use>`. Do not mix with emoji, generated icons or a second library. If the brand specifies icon geometry (stroke weight, caps, joins, corner style), change `.ico` to match: this set is the neutral default. Icons are for recognition aids on repeated categories, not decoration; give each a text label.
+Use the family in `assets/library/icons.svg`: 42 icons on a 24-unit grid, one 1.6 stroke, round caps and joins, no fills, `currentColor` (names and groups: `assets/library/INDEX.md`). Add the ones a page needs with `new_page.py --icons person,till`, or let `opd_draw.py` add them (`Page.icon()`, `Page.node(icon=)`, `Page.lanes(icons=)`).
 ```svg
-<defs>
-  <style>.ico{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}</style>
-  <symbol id="i-radial" viewBox="0 0 24 24"><circle class="ico" cx="12" cy="12" r="3.2"/><path class="ico" d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></symbol>
-  <symbol id="i-box" viewBox="0 0 24 24"><path class="ico" d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5zM3.5 7.5L12 12l8.5-4.5M12 12v9"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><circle class="ico" cx="12" cy="12" r="9"/><path class="ico" d="M7.8 12.4l2.9 2.9 5.5-6"/></symbol>
-  <symbol id="i-alert" viewBox="0 0 24 24"><path class="ico" d="M12 3.5L21.5 20h-19zM12 10v4.5M12 17.4v.2"/></symbol>
-</defs>
-<!-- use: <g style="color:var(--ink)"><use href="#i-box" x="40" y="60" width="10" height="10"/></g> -->
+<use class="icon" href="#i-till" x="0" y="20" width="7" height="7"/>
 ```
-Rendered and checked at 3x zoom: the four glyphs share weight and corner style. Size an icon at least 6 mm at A3 so strokes survive print.
+- Icons are recognition aids for **repeated categories** (lane owner, document type, legend entry), never decoration: every icon sits next to a text label.
+- Size 6 to 10 mm at A3, so the stroke stays near connector weight and survives print.
+- One family per page. Do not mix with emoji, generated icons or a second library. A missing icon is drawn in the same grid and stroke and added to `icons.svg`; if the brand specifies icon geometry, redraw to it rather than mix.
 
 ## 8. Logos and brand marks
 Use the supplied SVG (never redraw or recolour it); respect clear space and minimum size from the brand guide; use the dark-surface variant in dark theme (see `brand-and-tokens.md`).

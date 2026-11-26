@@ -37,7 +37,7 @@ The template reads neutral page tokens: `--paper --panel --ink --ink-2 --ink-3 -
 - Use `:root, :root[data-theme]` as the selector so the bridge also beats the template's `:root[data-theme="dark"]` block, and let the **brand's own light/dark selectors** switch values (render.py sets `data-theme` to `light` or `dark`; brand files that key off `[data-theme="light"|"dark"]` just work). If the brand uses another mechanism, add a small mapping from its attribute/class to `data-theme`.
 - Delete the template's unused literal colours once the bridge is verified; keep the template's size/type/layout blocks.
 
-Example for a project whose tokens use an `--rb-` prefix (dark default, `[data-theme="light"]` for print), verified on this machine in both themes:
+Example for a project whose tokens use an `--rb-` prefix (dark default, `[data-theme="light"]` for print), verified in both themes:
 ```css
 :root, :root[data-theme] {
   --paper: var(--rb-bg, #fbfaf7);  --panel: var(--rb-surface-2, #f1efe9);  --ink: var(--rb-text, #15171a);
