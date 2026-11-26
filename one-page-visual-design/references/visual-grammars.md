@@ -2,18 +2,20 @@
 
 Select the smallest grammar that makes the subject's important relationships visible. The grammar follows the information model; it is not a house style. Combine at most two primary grammars unless their connection is itself the subject. Once chosen, build it from a recipe in [layout-recipes.md](layout-recipes.md) (swimlane, cycle, value chain, supply chain, factory flow, anatomy, space-time, matrix, composite).
 
-| Relationship to explain | Primary grammar | Useful encodings |
-|---|---|---|
-| Repeated behavior or value creation | Loop | Circular path, stages, reinforcing or balancing feedback |
-| Transformation from input to outcome | Flow | Left-to-right pipeline, branching decisions, labeled arrows |
-| Change over time | Timeline or storyboard | Frames, milestones, state snapshots, before/after contrast |
-| Components and dependencies | System map | Nodes, bounded groups, directional edges, interface labels |
-| Categories against shared dimensions | Matrix | Rows/columns, cells, heat or status marks, highlighted gaps |
-| Levels, ownership, or containment | Hierarchy | Nested regions, tree, layers, relative scale |
-| Physical or navigational experience | Spatial map | Zones, paths, landmarks, proximity, annotated environment |
-| States and transitions | State diagram | Distinct states, triggers, transition conditions, failure paths |
-| Composition of an object or interface | Annotated anatomy | Central illustration, callouts, magnified details |
-| Competing forces or tradeoffs | Spectrum or tension map | Axes, opposing poles, target zone, examples |
+| Relationship to explain | Primary grammar | Useful encodings | Start from |
+|---|---|---|---|
+| Repeated behavior or value creation | Loop | Circular path, stages, reinforcing or balancing feedback | R2 cycle |
+| Transformation from input to outcome | Flow | Left-to-right pipeline, branching decisions, labeled arrows | R1 swimlane (owners), R3 value chain (time and cost), R4 supply chain (tiers), R5 factory flow (physical) |
+| Change over time | Timeline or storyboard | Frames, milestones, state snapshots, before/after contrast | R9 time-scaled swimlane (real time axis), R7 space-time band (one quantity over time) |
+| Components and dependencies | System map | Nodes, bounded groups, directional edges, interface labels | `--recipe blank` plus the connector toolkit |
+| Categories against shared dimensions | Matrix | Rows/columns, cells, heat or status marks, highlighted gaps | R8 matrix |
+| Levels, ownership, or containment | Hierarchy | Nested regions, tree, layers, relative scale | `--recipe blank` |
+| Physical or navigational experience | Spatial map | Zones, paths, landmarks, proximity, annotated environment | R5 factory flow (floor zones), else `--recipe blank` |
+| States and transitions | State diagram | Distinct states, triggers, transition conditions, failure paths | `--recipe blank` plus the connector toolkit |
+| Composition of an object or interface | Annotated anatomy | Central illustration, callouts, magnified details | R6 anatomy with callouts |
+| Competing forces or tradeoffs | Spectrum or tension map | Axes, opposing poles, target zone, examples | `--recipe blank` |
+
+`--recipe blank` means no tested layout exists for this grammar. Start from the empty template and the connector toolkit in `layout-recipes.md`. Do not bend the subject into the nearest recipe: a state model forced into R2 becomes the "generic loop" failure below.
 
 Forms Librande actually used, mapped to grammars: **flowchart** (flow or loop; "do this first if new" [26:14]), **matrix solved top-down** (matrix [33:42]), **storyboard with time marks** (timeline [27:52]), **space + time chart** (Minard/Spore; timeline with a quantity axis [28:38]), **spatial map with expected level/timing** (spatial map [15:02]), **abstract-system page** (system map of atoms [17:44]), **unit/module relationship page** (system map [31:39]), **object with callouts** (annotated anatomy [25:19]).
 

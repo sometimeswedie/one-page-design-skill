@@ -67,8 +67,8 @@ Extract and reconcile: nouns (actors, objects, places), verbs (actions, transfer
 Exit: model is consistent; unknowns are marked next to what they affect; numbers have sources.
 
 ### 3. Grammar and recipe
-Choose the form from the dominant relationship, not from taste: flow, loop, system map, matrix, timeline/storyboard, spatial map, state model, annotated anatomy, tension map (`references/visual-grammars.md`, including the shape test and quantity encodings). Then pick the closest recipe: swimlane process, closed cycle, value chain, supply chain, factory flow, anatomy with callouts, space-time band, matrix, time-scaled swimlane (generated from a JSON spec), or the end-to-end composite (`references/layout-recipes.md`). At most two grammars, aligned on a shared axis. Do not default to a centred loop, numbered cards or a three-column poster.
-Exit: one primary grammar, one recipe, and a sentence saying what position, size, colour, shape and connector each encode.
+Choose the form from the dominant relationship, not from taste: loop, flow, timeline or storyboard, system map, matrix, hierarchy, spatial map, state diagram, annotated anatomy, tension map (`references/visual-grammars.md`, including the shape test and quantity encodings). Then take the recipe its "Start from" column names and read only that recipe's section, the connector toolkit and "Adapting a recipe" in `references/layout-recipes.md`. Never bend the subject into the nearest recipe: a grammar whose row says `--recipe blank` starts from the empty template. At most two grammars, aligned on a shared axis. Do not default to a centred loop, numbered cards or a three-column poster.
+Exit: one primary grammar, one recipe or `blank`, and a sentence saying what position, size, colour, shape and connector each encode (this sentence is what gate G3 tests).
 
 ### 4. Wireframe pass (P0)
 Create the page with the generator, which sets the size block (four places that must agree), title, purpose, status, version, ISO date and the recipe:
